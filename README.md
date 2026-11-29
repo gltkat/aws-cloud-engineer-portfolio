@@ -247,31 +247,25 @@ SSM接続ではSystems ManagerからEC2へ直接接続するのではなく、EC
 
 
 
-#### その２： AWS内部における名前解決の重要性を認識出来ていなかった点 
+#### その2：Interface Endpointにおける名前解決への理解不足
+ 
 
 **【気付き】**
- Private DNS設定を有効化しておく必要がある
+
+VPC側のDNS設定とInterface Endpoint側のPrivate DNS設定が必要となる。
 
 <br>
 
 **【詳細】**
 
-<img width="534" height="266" alt="image" src="https://github.com/user-attachments/assets/fd0e9794-80d9-4146-bac3-0a2482c966dc" />
+Interface Endpointを作成しただけではSSM接続を成功させることができなかった。
 
-<img width="537" height="258" alt="image" src="https://github.com/user-attachments/assets/b9fc0ac1-27d2-4373-b942-be924cdacca5" />
+<img width="600" height="425" alt="project02_private_dns" src="https://github.com/user-attachments/assets/27b8d10e-f304-4cec-bd01-9f9f837fd75d" />
 
-Interface Endpointを正しく設定しただけでは
-SSM接続を成功させられなかった。
+Private DNSを有効化することで、通常のAWSサービス名がInterface EndpointのプライベートIPアドレスへ名前解決される仕組みを理解した。
 
-原因はVPC側のDNS設定および
-Endpoint側のPrivate DNS設定であった。
+当初はSecurity GroupやIAMロールの問題と考えていたため、原因の切り分けに時間を要してしまった。
 
-Private DNSを有効化することで
-ssm.ap-northeast-1.amazonaws.com が
-EndpointのプライベートIPへ解決される仕組みを理解した。
-
-当初はSecurity GroupやIAMロールの問題と考えていたため
-原因の切り分けに時間を要してしまった。
 
 <br>
 
