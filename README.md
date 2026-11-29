@@ -193,7 +193,7 @@ Systems Managerを利用してEC2インスタンと交信し外部との通信�
 ④ NAT Gatewayが存在しなくても
    EC2へ管理アクセスできることを確認
 
-<img width="900" alt="image" src="https://github.com/user-attachments/assets/5cef0b7b-f7dd-4baa-91df-97e32f7e0192" />
+<img width="550" alt="image" src="https://github.com/user-attachments/assets/5cef0b7b-f7dd-4baa-91df-97e32f7e0192" />
 
 
 
@@ -207,8 +207,7 @@ Systems Managerを利用してEC2インスタンと交信し外部との通信�
 
 - Private DNSによりAWSサービス名をEndpointへ解決できる
 
-- 実装作業そのものについてよりも、
-EC2がSystems Managerへ通信を開始する仕組みや、
+- EC2がSystems Managerへ通信を開始する仕組みや、
 Interface Endpoint・Security Group・Private DNSが連携して通信経路を構成している点を深く確認・理解することができた。
 
 <br><br><br>
@@ -263,6 +262,9 @@ Interface Endpointを作成しただけではSSM接続を成功させること�
 <img width="600" height="425" alt="project02_private_dns" src="https://github.com/user-attachments/assets/27b8d10e-f304-4cec-bd01-9f9f837fd75d" />
 
 Private DNSを有効化することで、通常のAWSサービス名がInterface EndpointのプライベートIPアドレスへ名前解決される仕組みを理解した。
+
+<img width="400" alt="vpc-dns設定" src="https://github.com/user-attachments/assets/1f66d035-e346-44d2-a6bd-a0cf34176821" />
+
 
 当初はSecurity GroupやIAMロールの問題と考えていたため、原因の切り分けに時間を要してしまった。
 
