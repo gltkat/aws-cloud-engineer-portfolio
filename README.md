@@ -274,23 +274,35 @@ Private DNSを有効化することで、通常のAWSサービス名がInterface
 ---
 
 
-#### その３：必要となるインターフェイス型エンドポイントの作成数を間違っていたこと
+#### その3：一般的なSSM接続構成では接続できなかったケース
 
 **【気付き】**
- SSM接続にはインターフェイス型エンドポイントが4つ必要
+
+一般的な構成例だけでは解決できない通信障害が発生することがある。
 
 <br>
 
 **【詳細】**
 
-<img width="681" height="323" alt="image" src="https://github.com/user-attachments/assets/8917c794-896d-46dd-93ed-3b4ca3b4a00c" />
+当初は一般的な構成例に従い、ssm・ssmmessages・ec2messagesの3種類のInterface Endpointを作成した。
 
-当初はssm接続には３つのエンドポイントが必要だと思い込んでいた。
+しかし、AWSコンソール上では接続失敗の具体的な原因を把握できず、
+各種設定の再確認やEC2内のSSM Agentのログ取得など、原因の切り分けに多くの時間を要した。
 
-しかし実際にはそれだけでは接続を成功させることが出来なかった。
 
-管理用（ssmmaneaged）・ec2→ssm・ssm→ec2への用途ごとの専用エンドポイント以外に、
-暗号化通信（kms）を利用するためのエンドポイントが必要となることを理解した。
+<img width="600" height="370" alt="project02_ssm_kms_verification" src="https://github.com/user-attachments/assets/8bdd4fe8-c407-47a3-8914-fe4efa481175" />
+
+
+最終的にKMS用のInterface Endpointを追加したところ、SSM接続に成功した。
+
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8917c794-896d-46dd-93ed-3b4ca3b4a00c" />
+
+
+AWSの公式仕様ではKMS Endpointは追加のKMS暗号化を利用する場合に必要とされているが、
+今回の検証環境では、その追加後に接続が成立した。
+
+一般的な構成例と実機の挙動が一致しない場合には、関連するサービスや通信要件まで調査範囲を広げる必要があることを学んだ。
 
 <br>
 
