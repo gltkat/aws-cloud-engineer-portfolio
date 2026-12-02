@@ -382,7 +382,7 @@ ALBヘルスチェック機能の確認
 - Terraformにて構築後、ALBへのブラウザによるアクセス画面の確認をする
 - AWSのUI操作によって片側インスタンスを停止しALBヘルスチェック内容を確認する
 
-<img width="750" alt="image" src="https://github.com/user-attachments/assets/af41c145-1a34-4fc0-b8a3-654c0c3609a5" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/af41c145-1a34-4fc0-b8a3-654c0c3609a5" />
 
 <br>
 
@@ -471,6 +471,9 @@ AWSコンソールからリソースの変更を繰り返したことにより�
 
 
 
+
+
+
 ---
 
 # Project 04
@@ -480,33 +483,9 @@ AWSコンソールからリソースの変更を繰り返したことにより�
 ## 詳細構成図
 
 ### Auto Scaling Groupを追加した構成
-```text
 
-                Internet
-                    │
-                    │
-             ┌────────────┐
-             │     ALB    │
-             └─────┬──────┘
-                   │
-             Target Group
-                   │
-      ┌────────────┴────────────┐
-      │                         │
-┌─────────────┐          ┌─────────────┐
-│   EC2(AZ-a) │          │   EC2(AZ-c) │
-│ Auto Scaling│          │ Auto Scaling│
-└──────┬──────┘          └──────┬──────┘
-       │                         │
-       └────────────┬────────────┘
-                    │
-          Auto Scaling Group
-                    │
-           Launch Template
-                    │
-        UserData / IAM Role /
-           Instance Profile
-```
+
+<img width="750" alt="project04_architecture_v2" src="https://github.com/user-attachments/assets/12230794-8092-4445-b231-d19e0ad4b6e1" />
 
 
 ### 学んだこと
@@ -526,27 +505,6 @@ AWSコンソールからリソースの変更を繰り返したことにより�
 
 
 ### つまずきポイント
-```text
-
-          Auto Scaling Group					NATなし
-                   │                           　 ↓
-         Launch Template					    UserData失敗
-                   │                            　↓
-        ┌──────────┴──────────┐		          　Apache導入失敗
-        │                     │                　 ↓
-   EC2 Instance A        EC2 Instance C			Target Group 
-        │                     │                	Unhealthy
-   UserData実行          UserData実行				
-        │                     │
- Apache導入成功        Apache導入成功				 
-        │                     │
-        └──────────┬──────────┘		
-                   │					
-             Target Group					
-                   │
-                  ALB
-```
-
 
 **【現象】**
 Auto Scaling Groupを作成しただけでは
@@ -560,36 +518,21 @@ Instance Profileを設定していなかった
 Launch Templateへ
 Instance Profileを追加
 
+
+<img width="700"  alt="project04_instance_profile_comparison" src="https://github.com/user-attachments/assets/6820f78c-3359-4dbb-82d8-16ca1f396ea3" />
+
+
+
+
+
 <br><br>
 
 
->#### 【解決詳細】：**Launch TemplateとInstance Profileの関係**
+### 【解決詳細】：**Launch TemplateとInstance Profileの関係**
 
 調査を進める中で、以下のような役割分担を理解することができた。
-```text
-IAM Policy
 
-↓
-
-IAM Role
-
-↓
-
-Instance Profile
-
-↓
-
-Launch Template
-
-↓
-
-Auto Scaling Group
-
-↓
-
-EC2
-```
-
+<img width="600" alt="project04_iam_instance_profile" src="https://github.com/user-attachments/assets/4c1a63e5-ee6a-466e-be92-138bd2f6841e" />
 
 
 
@@ -601,6 +544,8 @@ Launch Template内でInstance Profileを指定する必要がある点の理解�
 
 
 <br><br>
+
+
 
 ### 考察：CloudFormationとTerraformの相違
 
