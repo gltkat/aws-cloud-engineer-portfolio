@@ -362,13 +362,7 @@ Project03で総括
 
 ### ALBを追加した構成
 
-```text
-ALB
- ↓
-EC2
-SSM Endpoint
-
-```
+<img width="600" height="420" alt="project03_alb_target_group" src="https://github.com/user-attachments/assets/9b057f55-4c96-4741-a155-c7c52caaaedd" />
 
 <br>
 
@@ -388,11 +382,13 @@ ALBヘルスチェック機能の確認
 
 ### 学んだこと
 
-- ALBはリクエストを受け付ける入口となっているためALBにはパブリックアドレスが設定される
+
+
+- インターネット向けALBを利用することで、Private Subnet内のEC2へ外部からアクセスできる
 
 - ターゲットグループがヘルスチェックを実施する
 
-- ターゲットグループが正常なEC2のみにトラフィックを転送する
+- Target Groupのヘルスチェック結果に基づき、ALBは正常なEC2へトラフィックを転送する（フェイルオープン時を除く）
 
 - EC2起動中でもWebサーバが応答しなければ異常判定となる
 
@@ -547,58 +543,66 @@ Launch Template内でInstance Profileを指定する必要がある点の理解�
 
 
 
-### 考察：CloudFormationとTerraformの相違
+### 【考察】：CloudFormationからTerraformへの移行を通じた理解の変化
 
 **【現象】** 
-同様の構成をTerraformで実装するにあたって想定以上に時間を要してしまった
+同様の構成をTerraformで実装する際に、想定以上に時間を要した。
 
 **【原因】**
-tfファイルを複数に分けて作成しはじめたことによる依存関係の混乱
+tfファイルを分割して実装を進める中で、各リソースの責務や依存関係を十分に整理できていなかった。
 
 **【まとめ】**
-独立して存在できるリソースと他のリソースありきで作成可能なリソースの違いに注目すること
+リソースごとの役割と、他のリソースへの依存関係を意識して実装することの重要性を理解した。
+
+
+
+
 
 <br><br>
 
->#### 【考察詳細】
-#####  CloudFormationは「完成した構成」を記述する
+### 【考察詳細】
 
-CloudFormationではAuto Scaling Groupの設定項目として
-Launch TemplateやTarget Groupなどを記述していたため
-それぞれの役割や責務について注意が行き届いていなかった。
-
-YAMLという書式の特徴であるインデントの不備などに注意が向けられていた。
-<img width="542" height="467" alt="image" src="https://github.com/user-attachments/assets/40e652bf-6c1c-4963-99f9-06f8cdcb589c" />
+#### CloudFormationでの実装時の認識
 
 
-##### Terraformは「構成部品」を組み立てる
+<img width="660" height="300" alt="project04_cloudformation_recognition" src="https://github.com/user-attachments/assets/b65dd0c2-b8af-4dce-9064-20d025e09311" />
 
-Terraformでは様々なAPIに個別に対応した形でリソースを記述する。
 
-Launch Template・Target Group・Instance Profileなどを独立したリソースとして実装しなくてはならない。
+当時はYAMLのインデントや構文エラーなどに注意が向けられ、テンプレートをエラーなく通し、スタックを正常に作成することに意識が集中していた。
 
-<img width="526" height="351" alt="image" src="https://github.com/user-attachments/assets/2f50926b-035f-4608-b5f9-79ce64def866" />
+<br>
 
-実装を進める中で、
+#### Terraformでの再実装時の認識
 
-- Launch TemplateがEC2の構成を定義すること
+CloudFormationで一度実装した構成であったにもかかわらず、Terraformでの再実装では、初めて扱う構成のような感覚があった。
 
+tfファイルを分割して実装を進める中で、各リソースの役割や参照先を改めて整理する必要が生じた。
+
+<br>
+
+特に以下の点について理解が深まった。
+
+<img width="660" height="398" alt="project04_terraform_recognition_listener" src="https://github.com/user-attachments/assets/56b10fa2-9f3f-4df8-957e-1a476856e9e2" />
+
+
+- Launch TemplateがEC2の起動構成を定義すること
 - Auto Scaling GroupがLaunch Templateを利用してEC2を管理すること
+- Target GroupがALBとAuto Scaling Groupの双方から利用されること
+- Instance Profileを介してEC2にIAM Roleを関連付けること
 
-- Target GroupがALBとAuto Scaling Group双方から利用されること
 
-など、各リソースの責務や依存関係を理解することができた。
 
-<br><br>
+
 ### 考察を終えて
 
-```text
+
 CloudFormationでは完成したサービスとして扱っていた構成を
 
 Terraformではリソース単位で実装したことで
 
 各リソースの責務や依存関係に以前より注目できるようになった
-```
+
+
 <br><br><br>
 
 # AWS学習ログ
