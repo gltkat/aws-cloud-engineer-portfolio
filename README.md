@@ -609,65 +609,34 @@ Terraformではリソース単位で実装したことで
 
 ### ALBとターゲットグループ
 
-Terraform実装を進める中で、
-ALBは単純にEC2へ負荷分散しているわけではなく、
-ターゲットグループを通じて
-正常なターゲットへ振り分けていることを理解した。
+<img width="800" alt="alb_target_group_comparison" src="https://github.com/user-attachments/assets/f6f8820b-785d-425c-8571-cc4146ccde4a" />
 
-当初はEC2単位の振り分けのみを想定していたが、
-AWS資格学習を通じてECSでは
-コンテナ単位で負荷分散できることも学んだ。
+Terraform実装を進める中で、ALBはターゲットグループを通じて負荷分散を行う仕組みであることを理解した。
 
-- ALBが振り分ける相手はターゲット
-- コンテナ実装時にターゲットグループへ登録するのは誰？　➡ ECSサービス
+さらにAWS資格学習を通じて、負荷分散の対象はEC2に限定されず、ECSのコンテナなどにも対応できることを学んだ。
 
-```text
-load_balancer {
-  target_group_arn = aws_lb_target_group.web.arn
 
-  container_name = "nginx"
 
-  container_port = 80
-}
 
-```
-実装と資格学習を往復することで、サービスの仕組みへの理解を深めることができた。
 
 <br><br><br>
 
-#### その他１
+###  Security Groupと管理単位
+
+<img width="800" height="208" alt="security_group_management_top" src="https://github.com/user-attachments/assets/304938e9-7040-4a53-b90a-28d610460e30" />
 
 
 
-<img width="626" height="516" alt="image" src="https://github.com/user-attachments/assets/c199c840-aff9-404f-93d9-f91426f51978" />
+<img width="500"  alt="image" src="https://github.com/user-attachments/assets/c199c840-aff9-404f-93d9-f91426f51978" />
 
-Security Groupルールは
-  aws_vpc_security_group_ingress_ruleを利用して
-  個別管理する方法が現在推奨されている
 
 <br><br><br>
 
-#### その他２
 
+### 権限付与に関する理解の拡張（Instance ProfileとIAM Role）
 
-<img width="537" height="302" alt="image" src="https://github.com/user-attachments/assets/d282b085-0213-404a-a2e7-edcd1ef95a83" />
+<img width="800" alt="権限付与に関する理解の拡張" src="https://github.com/user-attachments/assets/e16ec774-26a8-4876-9579-37aaea86bb5c" />
 
-
-for_eachを利用した場合は、
-同じ設定内容から複数の管理対象が作成される。
-
-<br><br><br>
-
-#### その他３
-
-<img width="769" height="304" alt="image" src="https://github.com/user-attachments/assets/e84d60f9-0ec8-4031-8a9a-9067df0e1f88" />
-
-ｓ３へのｓ３エンドポイントを使った接続検証において「aws s3 ls」ではエラーとなったしまった。
-
-他のリージョンなどを別の作業で使ったりすると場合によっては
-オプションでリージョンを指定しないと上手く行かない場合があることが確認できた。
-
-#### その他4
 
 - Instance Profileには1つのIAMロールを関連付けることができ、
 そのIAMロールには複数のIAMポリシーをアタッチできる
