@@ -635,8 +635,7 @@ Terraform実装を進める中で、ALBはターゲットグループを通じ�
 
 ### 権限付与に関する理解の拡張（Instance ProfileとIAM Role）
 
-<img width="800" alt="権限付与に関する理解の拡張" src="https://github.com/user-attachments/assets/e16ec774-26a8-4876-9579-37aaea86bb5c" />
+<img width="800" height="208" alt="security_group_management_top" src="https://github.com/user-attachments/assets/c12c3522-eddf-4a00-8e3d-4863bb97d7b0" />
 
-
-- Instance Profileには1つのIAMロールを関連付けることができ、
+Instance Profileには1つのIAMロールを関連付けることができ、
 そのIAMロールには複数のIAMポリシーをアタッチできる
