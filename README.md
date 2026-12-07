@@ -4,23 +4,14 @@
 
 TerraformとCloudFormationを利用してAWS環境の構築・検証を行った成果物をまとめています。
 
+ネットワーク構成、プライベート接続、負荷分散、自動スケーリングの実装に加え、構築過程で発生した問題の調査・解決についても記載しています。
+
 ## 保有資格
 
 - CCNA
-- AWS Solutions Architect Associate
-
-## Skills
-
-- AWS
-- Terraform
-- CloudFormation
-- VPC
-- ALB
-- Auto Scaling Group
-- SSM Endpoint
-- S3 Gateway Endpoint
-
-# 概要
+- AWS Certified Solutions Architect – Associate
+  
+## 概要
 
 TerraformによるAWS 2AZ Web環境構築
 
