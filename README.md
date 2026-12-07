@@ -13,24 +13,11 @@ TerraformとCloudFormationを利用してAWS環境の構築・検証を行った
   
 ## 概要
 
-TerraformによるAWS 2AZ Web環境構築
+TerraformによるAWS 2AZ Web環境の構築・検証・考察
 
 ## 構成概要
 
-```text
-Internet
-    │
-    ▼
-ALB
-    │
-    ▼
-EC2 × 2 (ASG)
-
-    ├─ SSM Endpoint
-    └─ S3 Gateway Endpoint
-
-NAT Gateway
-```
+<img width="600" alt="構成概要" src="https://github.com/user-attachments/assets/772e3ba2-1096-4ebb-a5dd-00c5ed0cd741" />
 
 <br><br><br>
 # Project 01
