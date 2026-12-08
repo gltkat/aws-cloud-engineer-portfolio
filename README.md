@@ -404,7 +404,7 @@ ALBヘルスチェックが異常となっていた原因を特定できた。
 <br>
 
 
-<img src="./images/project03_reverification_flow_v2.svg" width="500">
+<img src="images/project03_reverification_flow_v2.svg" width="500">
 
 
 Webサーバー導入後にNAT Gatewayを削除した場合、本来であればALBヘルスチェックは正常を維持するはずだった。
