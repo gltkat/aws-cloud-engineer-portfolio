@@ -158,7 +158,7 @@ Systems Managerを利用してEC2インスタンと交信し外部との通信�
 
 ## 検証内容
 
-<img width="560" height="355" alt="project02_verification_flow" src="https://github.com/user-attachments/assets/1ec55375-e36b-4384-b954-e577074383c1" />
+<img width="560" height="355" alt="images/project02_verification_flow" src="https://github.com/user-attachments/assets/1ec55375-e36b-4384-b954-e577074383c1" />
 
 ① Systems Manager Interface Endpointを追加
 
