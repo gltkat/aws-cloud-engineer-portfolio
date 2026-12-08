@@ -340,7 +340,8 @@ Project03で総括
 
 ### ALBを追加した構成
 
-<img width="600" height="420" alt="project03_alb_target_group" src="https://github.com/user-attachments/assets/9b057f55-4c96-4741-a155-c7c52caaaedd" />
+<img width="600" height="420" alt="project03_alb_target_group_v2" src="https://github.com/user-attachments/assets/85980c00-cb1d-4f97-b004-c82e632964ba" />
+
 
 <br>
 
@@ -580,10 +581,11 @@ Terraformではリソース単位で実装したことで
 
 各リソースの責務や依存関係に以前より注目できるようになった
 
+<br>
 
 <br><br><br>
 
-# AWS学習ログ
+# 実装から広がった技術理解
 
 ### ALBとターゲットグループ
 
@@ -599,6 +601,8 @@ Terraform実装を進める中で、ALBはターゲットグループを通じ�
 
 <br><br><br>
 
+---
+
 ###  Security Groupと管理単位
 
 <img width="800" height="208" alt="security_group_management_top" src="https://github.com/user-attachments/assets/304938e9-7040-4a53-b90a-28d610460e30" />
@@ -610,6 +614,7 @@ Terraform実装を進める中で、ALBはターゲットグループを通じ�
 
 <br><br><br>
 
+---
 
 ### 権限付与に関する理解の拡張（Instance ProfileとIAM Role）
 
